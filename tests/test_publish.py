@@ -22,7 +22,7 @@ class FakeLinkedIn(http.server.BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        self.reply(200, b'{"sub": "abc"}')
+        self.reply(200, b'{"sub": "abc", "name": "Test User"}')
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -47,14 +47,15 @@ class Publish(unittest.TestCase):
         self.draft = self.root / "drafts" / "a.txt"
         self.draft.write_text("Hello 世界\n", encoding="utf-8")
 
-    def run_main(self, answer="PUBLISH", tty=True):
+    def run_main(self, answer="PUBLISH", tty=True, target=None):
         output = io.StringIO()
         with mock.patch("sys.stdin.isatty", return_value=tty, create=True), \
                 mock.patch("builtins.input", return_value=answer), \
                 mock.patch("getpass.getpass", return_value="secret-token"), \
                 contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
-            code = publish.main([str(self.draft)], f"http://127.0.0.1:{self.server.server_port}")
+            code = publish.main([target or str(self.draft)], f"http://127.0.0.1:{self.server.server_port}")
         self.assertNotIn("secret-token", output.getvalue())
+        self.output = output.getvalue()
         return code
 
     def test_publishes_exact_text_then_refuses_repeat(self):
@@ -78,6 +79,12 @@ class Publish(unittest.TestCase):
         self.assertEqual(self.run_main(), 1)
         self.assertEqual(self.server.posts, [])
         self.assertTrue(self.draft.exists())
+
+    def test_read_only_mode_never_posts(self):
+        self.assertEqual(self.run_main(target="--test"), 0)
+        self.assertIn("Test User", self.output)
+        self.assertEqual(self.run_main(target="--test", tty=False), 1)
+        self.assertEqual(self.server.posts, [])
 
     def test_refusal_keeps_draft(self):
         self.server.status = 403

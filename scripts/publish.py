@@ -3,7 +3,7 @@
 
 Run by a person in their own terminal. It shows the exact text, asks them to type PUBLISH, then asks
 for their access token, which is never stored. Exit codes: 0 = published, 1 = not published or
-unknown, 2 = bad usage.
+unknown, 2 = bad usage. With --test it only reads the account name and publishes nothing.
 """
 import getpass
 import json
@@ -39,13 +39,35 @@ def publish(text, token, api=API):
         return response.headers.get("X-RestLi-Id", "")
 
 
+def read_only_test(api):
+    token = getpass.getpass("Read-only test. LinkedIn access token (hidden, not stored): ").strip()
+    if not token:
+        print("Cancelled. Nothing was sent.")
+        return 1
+    try:
+        with request(f"{api}/v2/userinfo", token) as response:
+            user = json.load(response)
+        user["sub"]
+    except urllib.error.HTTPError as error:
+        print(f"LinkedIn refused the token ({error.code}). Nothing was published.", file=sys.stderr)
+        return 1
+    except (OSError, ValueError, KeyError) as error:
+        print(f"Test failed ({error}). Nothing was published.", file=sys.stderr)
+        return 1
+    print(f"Token works for: {user.get('name', 'unnamed account')}. Nothing was published.")
+    print("This does not test permission to post (w_member_social).")
+    return 0
+
+
 def main(args, api=API):
     if len(args) != 1:
-        print("usage: publish.py DRAFT_FILE", file=sys.stderr)
+        print("usage: publish.py DRAFT_FILE | --test", file=sys.stderr)
         return 2
     if not sys.stdin.isatty():
         print("Not published: a person must run this in their own terminal.", file=sys.stderr)
         return 1
+    if args[0] == "--test":
+        return read_only_test(api)
     path = pathlib.Path(args[0])
     try:
         text = path.read_text(encoding="utf-8-sig").strip()
