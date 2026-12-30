@@ -5,5 +5,6 @@
   "author": { "name": "chejungchang26", "url": "https://github.com/chejungchang26" },
   "homepage": "https://github.com/chejungchang26/linkedin-employee",
   "repository": "https://github.com/chejungchang26/linkedin-employee",
+  "license": "MIT",
   "keywords": ["linkedin", "employee-advocacy", "personal-brand", "writing"]
 }

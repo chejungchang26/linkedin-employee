@@ -43,3 +43,7 @@ This is an independent project, not affiliated with or endorsed by LinkedIn. 本
 python3 -m unittest discover tests
 claude plugin validate . --strict
 ```
+
+## License / 许可证
+
+[MIT](LICENSE)
