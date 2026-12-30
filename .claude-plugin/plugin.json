@@ -1,7 +1,7 @@
 {
   "name": "linkedin-employee",
-  "version": "0.1.0",
-  "description": "Helps employees draft LinkedIn posts, profiles, comments and messages in their own voice, with a check against company policy before publishing. Drafts only; never posts.",
+  "version": "0.2.0",
+  "description": "Helps employees draft LinkedIn posts, profiles, comments and messages in their own voice, with a policy check and a weekly routine. Nothing is published without the user's approval.",
   "author": { "name": "chejungchang26", "url": "https://github.com/chejungchang26" },
   "homepage": "https://github.com/chejungchang26/linkedin-employee",
   "repository": "https://github.com/chejungchang26/linkedin-employee",

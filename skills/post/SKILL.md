@@ -18,7 +18,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/rules.md` and the context files it names.
 3. Save the draft to a temporary file and run
    `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_text.py" post <file>`. Fix errors; weigh warnings.
 4. Return the post in a code block, ready to paste, then two alternative openings, then anything to
-   confirm or clear before publishing. Give one strong version unless asked for more.
+   confirm or clear before publishing. Give one strong version unless asked for more. Offer to save it
+   to the approval queue with `/linkedin-employee:maintain`.
 
 ## A plan
 Return a table with date, topic, the user's first-hand angle, format, and what they must supply.
