@@ -1,0 +1,9 @@
+{
+  "name": "linkedin-employee",
+  "version": "0.1.0",
+  "description": "Helps employees draft LinkedIn posts, profiles, comments and messages in their own voice, with a check against company policy before publishing. Drafts only; never posts.",
+  "author": { "name": "chejungchang26", "url": "https://github.com/chejungchang26" },
+  "homepage": "https://github.com/chejungchang26/linkedin-employee",
+  "repository": "https://github.com/chejungchang26/linkedin-employee",
+  "keywords": ["linkedin", "employee-advocacy", "personal-brand", "writing"]
+}

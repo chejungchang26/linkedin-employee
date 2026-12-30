@@ -1,0 +1,12 @@
+{
+  "name": "linkedin-employee-marketplace",
+  "description": "Marketplace for the linkedin-employee plugin.",
+  "owner": { "name": "chejungchang26", "url": "https://github.com/chejungchang26" },
+  "plugins": [
+    {
+      "name": "linkedin-employee",
+      "source": "./",
+      "description": "Draft and check LinkedIn content as an employee."
+    }
+  ]
+}
