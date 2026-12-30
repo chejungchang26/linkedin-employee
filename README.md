@@ -57,6 +57,8 @@ python3 -m unittest discover tests
 claude plugin validate . --strict
 ```
 
+See the [privacy policy](PRIVACY.md). 参见[隐私政策](PRIVACY.md)。
+
 ## License / 许可证
 
 [MIT](LICENSE)
